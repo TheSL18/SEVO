@@ -1,12 +1,12 @@
 # 🕵️‍♂️ SEVO - Security Email Validator OSINT v2.1.0
 
 ![Version](https://img.shields.io/badge/version-2.1.0-blue.svg)
-![Python](https://img.shields.io/badge/python-3.7+-yellow.svg)
+![Rust](https://img.shields.io/badge/rust-1.70+-orange.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![Category](https://img.shields.io/badge/category-OSINT-orange.svg)
 ![OPSEC](https://img.shields.io/badge/OPSEC-friendly-green.svg)
 
-Una potente herramienta OSINT diseñada para la verificación, análisis de seguridad y reconocimiento de direcciones de correo electrónico. Reescrita completamente en Python para mayor flexibilidad y mantenibilidad. Ideal para investigadores de seguridad, analistas OSINT, profesionales de ciberseguridad y entusiastas del Bug Bounty.
+Una potente herramienta OSINT diseñada para la verificación, análisis de seguridad y reconocimiento de direcciones de correo electrónico. Reescrita completamente en Rust para máximo rendimiento, seguridad y confiabilidad. Ideal para investigadores de seguridad, analistas OSINT, profesionales de ciberseguridad y entusiastas del Bug Bounty.
 
 ## 📋 Características Principales
 
@@ -44,32 +44,41 @@ Una potente herramienta OSINT diseñada para la verificación, análisis de segu
 ## 🚀 Instalación
 
 ### Requisitos del Sistema
-- Python 3.7+
-- pip (gestor de paquetes de Python)
+- Rust 1.70+ (con Cargo)
+- Sistema operativo: Linux, macOS o Windows
 
-### Dependencias Python
+### Instalación de Rust
+Si no tienes Rust instalado:
 ```bash
-pip install -r requirements.txt
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
-
-Las dependencias principales incluyen:
-- dnspython
-- rich
-- asyncio
 
 ### Instalación Rápida
 ```bash
 git clone https://condorcs.net/mrhacker/SEVO.git
 cd SEVO
-pip install -r requirements.txt
-python sevo.py --version
+cargo build --release
+```
+
+### Uso del Binario
+Después de compilar, el binario estará disponible en:
+```bash
+./target/release/sevo --version
+```
+
+### Instalación Global (Opcional)
+```bash
+cargo install --path .
+sevo --version
 ```
 
 ## 💡 Uso
 
 ### Sintaxis Básica
 ```bash
-python sevo.py [opciones] <email>
+./target/release/sevo [opciones] <email>
+# O si instalaste globalmente con cargo install:
+sevo [opciones] <email>
 ```
 
 ### Opciones Disponibles
@@ -84,13 +93,16 @@ python sevo.py [opciones] <email>
 ### Ejemplos de Uso
 ```bash
 # Verificación básica
-python sevo.py usuario@dominio.com
+sevo usuario@dominio.com
 
 # Análisis detallado con información de seguridad
-python sevo.py -v usuario@dominio.com
+sevo -v usuario@dominio.com
 
 # Modo sigiloso con delay de 2 segundos
-python sevo.py -s -d 2 usuario@dominio.com
+sevo -s -d 2 usuario@dominio.com
+
+# Usando el binario directo
+./target/release/sevo -v usuario@dominio.com
 ```
 
 ## 📊 Interpretación de Resultados
